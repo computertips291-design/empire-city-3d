@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Empire City 3D — Vice Edition</title>
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="fx-vignette"></div>
+
+  <!-- Cinematic Title Overlay -->
+  <div id="title-overlay">
+    <div class="title-logo">Empire City 3D</div>
+    <div class="title-sub">Vice Edition · Open World</div>
+    <input id="signin-name" type="text" maxlength="16" placeholder="Enter Player Name (Sign In)" style="padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,0.3);background:rgba(15,23,42,0.85);color:#fff;font-size:13px;text-align:center;margin-bottom:14px;width:240px;outline:none;" />
+    <div class="title-actions">
+      <button class="play-btn" id="btn-play" type="button">Enter Empire City</button>
+      <button class="gfx-btn" id="btn-gfx" type="button">Graphics: High</button>
+      <button class="gfx-btn" id="btn-mode-title" type="button">Mode: Survival</button>
+    </div>
+  </div>
+
+  <!-- Top-Left HUD -->
+  <div id="hud-top-left" class="hud-panel">
+    <div class="hud-title">Empire City 3D · Vice</div>
+    <div class="cash-row" id="hud-cash">$500</div>
+    <div class="stars-row" id="hud-stars" aria-label="Wanted Level">☆☆☆☆☆</div>
+    <div class="bar-wrap" title="Health"><div class="bar-fill" id="hud-health"></div></div>
+    <div class="bar-wrap"><div class="armor-fill" id="hud-armor"></div></div>
+    <div class="bar-wrap"><div class="nitro-fill" id="hud-nitro"></div></div>
+    <div class="bar-wrap" title="Stamina"><div class="bar-fill" id="hud-stamina" style="background:linear-gradient(90deg,#34d399,#10b981);"></div></div>
+    <div>
+      <span class="mode-badge" id="hud-mode">On Foot</span>
+      <span class="speed-readout" id="hud-speed"></span>
+    </div>
+  </div>
+
+  <!-- Center Mission Banner -->
+  <div id="mission-banner" class="hud-panel">
+    <div id="mission-title">Mission: Welcome to Empire City</div>
+    <div id="mission-desc">Reach the cyan marker to start your first delivery ($300)</div>
+  </div>
+
+  <!-- Top-Right Minimap & Buttons -->
+  <div id="hud-top-right" class="hud-panel">
+    <canvas id="minimap" width="128" height="128"></canvas>
+    <div class="top-btn-row">
+      <button class="icon-btn" id="btn-mute" type="button">Sound: On</button>
+      <button class="icon-btn" id="btn-radio" type="button">Radio: Off</button>
+    </div>
+    <div class="top-btn-row">
+      <button class="icon-btn" id="btn-avatar" type="button">Avatar</button>
+      <button class="icon-btn" id="btn-multi" type="button">Multi</button>
+      <button class="icon-btn" id="btn-swap" type="button">Swap (Tab)</button>
+    </div>
+    <div class="top-btn-row">
+      <button class="icon-btn" id="btn-sky" type="button">Sky: Day</button>
+      <button class="icon-btn" id="btn-phone" type="button">Phone (P)</button>
+      <button class="icon-btn" id="btn-help" type="button">Controls</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="phone-call-bar" class="phone-call-bar">
+    <div class="call-name" id="call-name">Calling...</div>
+    <div class="call-msg" id="call-msg">Connecting via Vice-Net 5G...</div>
+  </div>
+
+  <!-- In-Game VicePhone -->
+  <div id="vice-phone" aria-label="VicePhone">
+    <div class="phone-header"><span>VICE-NET 5G</span><span id="phone-time">07:33</span></div>
+    <div class="phone-grid">
+      <button class="phone-app" id="app-gps" type="button">📍 GPS Map</button>
+      <button class="phone-app" id="app-mechanic" type="button">🚗 Call Car</button>
+      <button class="phone-app" id="app-contacts" type="button">📞 Contacts</button>
+      <button class="phone-app" id="app-bribe" type="button">⭐ Clear ($200)</button>
+      <button class="phone-app" id="app-homes" type="button">🏠 Homes</button>
+      <button class="phone-app" id="app-radio" type="button">📻 Radio</button>
+      <button class="phone-app" id="app-avatar" type="button">🕶️ Avatar</button>
+      <button class="phone-app" id="app-multi" type="button">👥 Multi (6#)</button>
+      <button class="phone-app" id="app-mode" type="button">🎮 Mode</button>
+      <button class="phone-app" id="app-bank" type="button">🏦 Bank/Feed</button>
+    </div>
+  </div>
+
+  <!-- On-screen Touch & Quick Controls -->
+  <div id="controls-bar">
+    <div id="joystick-zone" aria-label="Movement Joystick">
+      <div id="joystick-knob"></div>
+    </div>
+    <div class="action-cluster">
+      <button class="action-btn pulse" id="btn-pulse" type="button">Fire (F)</button>
+      <button class="action-btn" id="btn-weapon" type="button">Gun: Pistol (Q)</button>
+      <button class="action-btn" id="btn-jump" type="button">Jump</button>
+      <button class="action-btn" id="btn-gear" type="button">Gear ($)</button>
+      <button class="action-btn boost" id="btn-boost" type="button">Sprint / Nitro</button>
+      <button class="action-btn" id="btn-horn" type="button">Horn (H)</button>
+      <button class="action-btn gold" id="btn-home" type="button">Homes ($)</button>
+      <button class="action-btn primary" id="btn-enter" type="button">Enter Car (E)</button>
+    </div>
+  </div>
+
+  <!-- Modal for Homes / Avatar / Controls -->
+  <div id="modal-overlay">
+    <div class="modal-card" id="modal-card">
+      <h2 id="modal-title">Controls</h2>
+      <div id="modal-body"></div>
+      <button class="modal-close" id="btn-modal-close" type="button">Resume Game</button>
+    </div>
+  </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
